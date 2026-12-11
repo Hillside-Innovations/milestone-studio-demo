@@ -7,11 +7,11 @@ export type Building={name:string,address:string,type:string,built:number,client
 export type Studio={projects:Project[],buildings:Building[],pending:Proposal[]}
 export type Proposal={building:string,finding:Finding,source:Entry}
 const records=[
- ['Franklin Building','18 Franklin Lane','Commercial lofts',1928,'Franklin Cooperative','Foundry Studios','2021 · West stair restored'],
- ['Alder House','7 Alder Rise','Private residence',1978,'Alder Family Trust','Alder House','2022 · Timber veranda repaired'],
- ['Cedar Courtyard','42 Cedar Walk','Courtyard housing',1964,'Cedar Housing Cooperative','Cedar Courtyard','2023 · Courtyard paving renewed'],
- ['Westbank Library','9 Ferry Street','Public library',1912,'Westbank Library Board','Westbank Library','2020 · Reading room windows restored'],
- ['Orchard Hall','36 Orchard Lane','Community hall',1956,'Orchard Arts Trust','Orchard Pavilion','2024 · East entrance upgraded']
+ ['Franklin Street Building','Franklin Street, Tribeca, Manhattan','Loft building with cellar cabaret',1928,'Franklin Street Partners','Franklin Street Supper Club','2021 · West stair restored'],
+ ['The Velvet Cue','Grove Street, West Village, Manhattan','Mixed-use cabaret building',1910,'Grove Street Holdings','The Velvet Cue','2022 · Cellar entrance landing repaired'],
+ ['The Brass Coda','Lenox Avenue, Harlem, Manhattan','Neighborhood music hall',1964,'Brass Coda Music Group','The Brass Coda','2023 · Courtyard paving renewed'],
+ ['The Lantern Room','West 46th Street, Hell’s Kitchen, Manhattan','Cabaret theater',1912,'Lantern Room Productions','The Lantern Room','2020 · Dressing room windows restored'],
+ ['Riverside Court','West End Avenue, Upper West Side, Manhattan','Residential co-op',1956,'Riverside Court Cooperative','Riverside Co-op','2024 · East entrance upgraded']
 ] as const
 const observations=[
  ['Masonry','Open mortar joints at the upper west elevation','Repoint west elevation','Moisture penetration',1,'High','Client decision needed','Confirm the repointing scope','$18,000–26,000'],
@@ -26,11 +26,11 @@ export function seedStudio(projects=initial()):Studio{return {projects,pending:[
  const f:Finding={id:'survey-'+i,component,condition,action,risk,horizon,window:horizons[horizon],priority,status,reason,cost,review,contactDate,contact:contactDate,start:date([40,0,1100,65,400][i]),owner:i===2?'Office administrator':'John',sources:[{from:'John Ellis',when:last,subject:name+' · condition survey',decision:action,body:condition+'. '+action+'. Risk of deferral: '+risk+'.'}]}
  return {name,address,type,built,client,active:[active],history:[history],last,next:date(15+i*20),findings:[f]}
 })}}
-export const simulations=['Inspection email · Franklin roof','Follow-up report · Westbank facade']
+export const simulations=['Inspection email · Franklin roof','Follow-up report · Lantern Room facade']
 export function extract(st:Studio,index:number):Studio{
  const b=st.buildings[index===0?0:3],prior=b.findings.find(f=>f.id==='survey-'+(index===0?0:3))!,id=index===0?'franklin-roof':prior.id,subject=simulations[index]
  if(st.pending.some(p=>p.source.subject===subject)||b.findings.some(f=>f.sources.some(s=>s.subject===subject))||prior.status==='Resolved'&&index===1)return st
- const body=index===0?"During yesterday's inspection of the Franklin Building, we observed deterioration of the roof membrane near the eastern parapet. Recommend replacement within 24–36 months. Continued deterioration could lead to water infiltration. Follow up with the owner next spring to discuss budgeting.":"At Westbank Library the north lintel cracks have widened since our last survey. Replace the failed joint within 12 months. Deferral could allow moisture behind the facade. Contact the board this month to discuss scope."
+ const body=index===0?"During yesterday's inspection of the Franklin Street Building, we observed deterioration of the roof membrane near the eastern parapet. Recommend replacement within 24–36 months. Continued deterioration could lead to water infiltration. Follow up with the owner next spring to discuss budgeting.":"At The Lantern Room the north lintel cracks have widened since our last survey. Replace the failed joint within 12 months. Deferral could allow moisture behind the facade. Contact the venue producer this month to discuss scope."
  const source={subject,from:'John Ellis',when:date(),body,decision:'Extracted for John’s review'}
  const finding:Finding=index===0?{id,component:'Roof',condition:'Membrane deterioration near the eastern parapet',action:'Replace roof membrane',risk:'Water infiltration',horizon:2,window:'24–36 months',contact:'Next spring',owner:'John',reason:'Discuss roof replacement budgeting',status:'Monitoring',review:'',sources:[]}:{...prior,condition:'Widening cracks at the north lintel',action:'Replace the failed joint',window:'Within 12 months',risk:'Moisture behind the facade',contact:'This month',contactDate:undefined,start:undefined,reason:'Discuss joint replacement scope'}
  return {...st,pending:[...st.pending,{building:b.name,finding,source}]}
