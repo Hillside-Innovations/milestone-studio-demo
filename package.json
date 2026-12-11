@@ -1,0 +1,27 @@
+{
+  "name": "milestone-studio",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "tsx --test state.test.ts",
+    "build": "tsc && vite build --base=./"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "type": "module",
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "playwright-core": "^1.56.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.3",
+    "vite": "^5.4.21"
+  }
+}
