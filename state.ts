@@ -2,7 +2,7 @@ export const stages=['Intake','Design','Client review','Permitting','Constructio
 export const team=['John','Office administrator']
 export type Task={text:string,owner:string,due:string,done:boolean}
 export type Entry={subject:string,from:string,body:string,decision:string,when:string}
-export type Project={name:string,type:string,stage:number,status:string,tasks:Task[],log:Entry[]}
+export type Project={origin?:string,finished?:boolean,name:string,type:string,stage:number,status:string,tasks:Task[],log:Entry[]}
 export function date(offset=0){const d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 const seed=[
  ['Alder House','Private residence',2,'Waiting','Approve the drawing set','Client','Drawings sent for approval','The revised ground floor drawings are ready for your sign-off. We incorporated the larger kitchen opening.','John'],
